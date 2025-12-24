@@ -161,7 +161,7 @@ public class Library {
     }
 
     // Удалить книгу из библиотеки
-     
+
     public boolean removeBook(int id) {
         Book book = findBookById(id);
         if (book != null) {
@@ -172,4 +172,18 @@ public class Library {
         }
         return false;
     }
+
+    // Обновить информацию о книге
+
+    public boolean updateBook(int id, Book newBookData) {
+        Book book = findBookById(id);
+        if (book != null) {
+            operationLog.addEntry(OperationLog.OperationType.ADD_BOOK,
+                    "Обновлена книга ID: " + id);
+            return true;
+        }
+        return false;
+    }
+
+    
 }
