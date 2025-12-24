@@ -159,4 +159,17 @@ public class Library {
                 total, availableCount, borrowedCount
         );
     }
+
+    // Удалить книгу из библиотеки
+     
+    public boolean removeBook(int id) {
+        Book book = findBookById(id);
+        if (book != null) {
+            books.remove(book);
+            operationLog.addEntry(OperationLog.OperationType.ADD_BOOK,
+                    "Удалена книга: " + book.getTitle() + " (ID: " + id + ")");
+            return true;
+        }
+        return false;
+    }
 }
