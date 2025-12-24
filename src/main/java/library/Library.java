@@ -136,4 +136,27 @@ public class Library {
     public List<Book> getAllBooks() {
         return new ArrayList<>(books);
     }
+
+    // добавила Метод для получения статистики библиотеки
+
+    public String getStatistics() {
+        int total = books.size();
+        int availableCount = 0;
+
+        for (Book book : books) {
+            if (book.isAvailable()) {
+                availableCount++;
+            }
+        }
+
+        int borrowedCount = total - availableCount;
+
+        return String.format(
+                "Статистика библиотеки:\n" +
+                        "Всего книг: %d\n" +
+                        "Доступно: %d\n" +
+                        "Выдано: %d",
+                total, availableCount, borrowedCount
+        );
+    }
 }
